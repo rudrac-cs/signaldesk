@@ -5,4 +5,12 @@ TRANSACTIONS = [
     {"id": "TXN-1043", "merchant": "Brightline Travel", "amount": 860.50, "currency": "USD", "timestamp": "2026-10-25T22:45:00Z", "risk_score": 63, "risk_level": "medium", "reasons": ["Amount exceeds illustrative review threshold"], "status": "pending_review"},
     {"id": "TXN-1044", "merchant": "Lakeside Market", "amount": 120.00, "currency": "USD", "timestamp": "2026-10-25T18:05:00Z", "risk_score": 26, "risk_level": "low", "reasons": ["No significant demo risk indicators"], "status": "pending_review"},
     {"id": "TXN-1045", "merchant": "Summit Digital", "amount": 1750.00, "currency": "USD", "timestamp": "2026-10-25T10:20:00Z", "risk_score": 84, "risk_level": "high", "reasons": ["High-value transaction in synthetic data", "Illustrative unusual spending pattern"], "status": "pending_review"},
+    {
+        "id": "TXN-DEMO-6000",
+        "merchant": "Synthetic Control Store",
+        "amount": 6000.00,
+        "currency": "USD",
+        "timestamp": "2026-10-26T16:00:00Z",
+        "status": "pending_review"
+    },
 ]

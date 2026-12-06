@@ -62,3 +62,45 @@ def test_review_transaction_invalid_status():
     )
 
     assert response.status_code == 422
+
+def test_fraud_detection_below_threshold():
+    response = client.get("/api/transactions/TXN-1041")
+    assert response.status_code == 200
+
+    transaction = response.json()
+
+    assert transaction["risk_score"] == 0
+    assert transaction["risk_level"] == "low"
+    assert transaction["triggered_rules"] == []
+    assert "evaluation_notes" in transaction
+
+
+def test_fraud_detection_above_threshold():
+    response = client.get("/api/transactions/TXN-DEMO-6000")
+    assert response.status_code == 200
+
+    transaction = response.json()
+
+    assert transaction["risk_score"] == 40
+    assert transaction["risk_level"] == "medium"
+    assert "large_amount" in transaction["triggered_rules"]
+
+
+def test_review_preserves_fraud_risk():
+    url = "/api/transactions/TXN-DEMO-6000"
+
+    before = client.get(url).json()
+    response = client.patch(
+        f"{url}/review",
+        json={"status": "escalated"}
+    )
+
+    assert response.status_code == 200
+    after = response.json()
+
+    assert after["status"] == "escalated"
+    assert after["risk_score"] == before["risk_score"]
+    assert after["risk_level"] == before["risk_level"]
+    assert after["reasons"] == before["reasons"]
+
+    assert client.get(url).json()["status"] == "escalated"
