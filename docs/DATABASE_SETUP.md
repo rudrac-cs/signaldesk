@@ -152,9 +152,18 @@ Northside Grocers (TXN-1042): pending_review
 The saved database records were verified directly
 using PostgreSQL.
 
+### Server Restart Verification
+
+- FastAPI was restarted without reseeding PostgreSQL.
+- TXN-1041 retained its escalated status.
+- TXN-1042 remained pending_review.
+- All 42 automated tests passed.
+- Development database isolation was verified.
+
+Result: Persistent review storage successfully verified.
+
 ## Remaining Integration Tasks
 
-- Explicitly verify review persistence after restarting FastAPI.
 - Complete frontend-to-backend review button testing.
 - Reconcile the provisional schema with Marvel's official schema.
 - Complete the team demonstration.
