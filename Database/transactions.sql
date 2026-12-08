@@ -1,50 +1,38 @@
-
 CREATE TABLE IF NOT EXISTS transactions (
-    transaction_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    account_id VARCHAR(20) NOT NULL,
-    amount NUMERIC(12,2) NOT NULL CHECK (amount >= 0),
-    transaction_date TIMESTAMP NOT NULL,
-    merchant VARCHAR(100) NOT NULL,
-    risk_level VARCHAR(10) NOT NULL
-        CHECK (risk_level IN ('Low', 'Medium', 'High')),
-    transaction_status VARCHAR(20) NOT NULL
-        CHECK (transaction_status IN
-        ('Pending', 'Completed', 'Flagged', 'Under Review'))
+    id TEXT PRIMARY KEY,
+    merchant TEXT NOT NULL,
+    amount NUMERIC(12,2) NOT NULL,
+    currency VARCHAR(3) NOT NULL DEFAULT 'USD',
+    timestamp TIMESTAMPTZ NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending_review'
+        CHECK (status IN (
+            'pending_review',
+            'legitimate',
+            'escalated'
+        ))
 );
 
 INSERT INTO transactions
-(account_id, amount, transaction_date, merchant,
- risk_level, transaction_status)
+    (id, merchant, amount, currency, timestamp, status)
 VALUES
-('ACC1001', 25.50, '2026-11-10 09:15:00',
- 'Starbucks', 'Low', 'Completed'),
+    ('TXN-1041', 'Metro Electronics', 2499.00, 'USD',
+     '2026-10-26T15:30:00Z', 'pending_review'),
 
-('ACC1002', 89.99, '2026-11-10 11:30:00',
- 'Amazon', 'Low', 'Completed'),
+    ('TXN-1042', 'Northside Grocers', 58.20, 'USD',
+     '2026-10-26T14:10:00Z', 'pending_review'),
 
-('ACC1003', 450.00, '2026-11-11 14:20:00',
- 'Best Buy', 'Medium', 'Pending'),
+    ('TXN-1043', 'Brightline Travel', 860.50, 'USD',
+     '2026-10-25T22:45:00Z', 'pending_review'),
 
-('ACC1004', 3200.00, '2026-11-11 16:45:00',
- 'Electronics Store', 'High', 'Flagged'),
+    ('TXN-1044', 'Lakeside Market', 120.00, 'USD',
+     '2026-10-25T18:05:00Z', 'pending_review'),
 
-('ACC1005', 12.75, '2026-11-12 08:10:00',
- 'McDonalds', 'Low', 'Completed'),
+    ('TXN-1045', 'Summit Digital', 1750.00, 'USD',
+     '2026-10-25T10:20:00Z', 'pending_review'),
 
-('ACC1006', 750.00, '2026-11-12 13:05:00',
- 'Online Marketplace', 'Medium', 'Under Review'),
+    ('TXN-DEMO-6000', 'Synthetic Control Store', 6000.00, 'USD',
+     '2026-10-26T16:00:00Z', 'pending_review')
 
-('ACC1007', 8900.00, '2026-11-13 22:30:00',
- 'International Transfer', 'High', 'Flagged'),
+ON CONFLICT (id) DO NOTHING;
 
-('ACC1008', 65.40, '2026-11-14 10:00:00',
- 'Walmart', 'Low', 'Completed'),
-
-('ACC1009', 1500.00, '2026-11-15 18:40:00',
- 'Luxury Retailer', 'Medium', 'Pending'),
-
-('ACC1010', 12500.00, '2026-11-16 02:15:00',
- 'Wire Transfer', 'High', 'Under Review');
-
-SELECT * FROM transactions;
-
+SELECT * FROM transactions ORDER BY id;
